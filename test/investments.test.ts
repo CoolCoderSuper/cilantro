@@ -150,7 +150,7 @@ test("bank transactions match to an investment without counting twice", (t) => {
   c.run("deposit_add", { account_id: loan, date: "2026-03-22", amount: 3000 });
   c.load(
     chq,
-    "2026-01-11,[CW]INTERAC ETRNSFR SENT BEN SMITH 20260112E08475,-3000.00\n2026-02-13,[CW]INTERAC ETRNSFR SENT BEN SMITH 20260443F1245,-3000.00\n2026-03-01,[CW]INTERAC ETRNSFR RECVD BEN SMITH 20260608094061,100.00\n2026-03-02,LCBO,-20.00",
+    "2026-01-11,[CW]INTERAC ETRNSFR SENT BEN SMITH 20260001ABC0,-3000.00\n2026-02-13,[CW]INTERAC ETRNSFR SENT BEN SMITH 20260002ABC1,-3000.00\n2026-03-01,[CW]INTERAC ETRNSFR RECVD BEN SMITH 20260003ABC2,100.00\n2026-03-02,LCBO,-20.00",
   );
   assert.equal(c.spent(), 6020, "counted as spent until you say otherwise");
   const found = c.run("deposit_candidates", { account_id: loan }).transactions,
@@ -197,7 +197,7 @@ test("bank transactions match to an investment without counting twice", (t) => {
   c.fails("deposit_match", { account_id: loan, matches: [{ transaction_id: second.id }] });
   // The rule files the next one by itself.
   assert.equal(
-    c.load(chq, "2026-04-01,[CW]INTERAC ETRNSFR SENT BEN SMITH 20260910437D559E,-500.00").filed_automatically,
+    c.load(chq, "2026-04-01,[CW]INTERAC ETRNSFR SENT BEN SMITH 20260004ABC3,-500.00").filed_automatically,
     1,
   );
   assert.equal(c.balance(loan), 6400);
