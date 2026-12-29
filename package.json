@@ -1,0 +1,62 @@
+{
+  "name": "cilantro",
+  "productName": "Cilantro",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/main.cjs",
+  "scripts": {
+    "build": "tsc && tsc -p ui && vite build ui --logLevel warn && esbuild src/main.ts src/mcp.ts src/query.ts src/preload.ts --bundle --platform=node --target=node24 --format=cjs --external:electron --outdir=dist --out-extension:.js=.cjs --log-override:empty-import-meta=silent --log-level=warning",
+    "start": "npm run build && electron .",
+    "test": "node --test test/*.test.ts",
+    "installer": "npm run build && electron-builder --win",
+    "format": "prettier --write src test ui/src"
+  },
+  "prettier": {
+    "printWidth": 120
+  },
+  "build": {
+    "appId": "ca.codingcool.cilantro",
+    "files": [
+      "dist/**",
+      "ui/dist/**",
+      "package.json",
+      "!node_modules"
+    ],
+    "directories": {
+      "output": "release",
+      "buildResources": "assets"
+    },
+    "electronLanguages": [
+      "en-US"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico",
+      "artifactName": "Cilantro Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false
+    }
+  },
+  "devDependencies": {
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@tanstack/react-query": "^5.108.9",
+    "@tanstack/react-virtual": "^3.15.4",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "prettier": "3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "zod": "^4.6.7"
+  }
+}
